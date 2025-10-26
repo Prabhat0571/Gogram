@@ -60,20 +60,8 @@ export const Chat = () => {
 
   const loadUsers = async () => {
     try {
-      const response = await api.get('/posts?limit=100&offset=0');
-      const uniqueUsers = new Map<string, User>();
-      response.data.forEach((post: any) => {
-        if (!uniqueUsers.has(post.user_id) && post.user_id !== user?.id) {
-          uniqueUsers.set(post.user_id, {
-            id: post.user_id,
-            username: post.username,
-            email: '',
-            bio: '',
-            avatar: post.avatar,
-          });
-        }
-      });
-      setUsers(Array.from(uniqueUsers.values()));
+      const response = await api.get('/users');
+      setUsers(response.data || []);
     } catch (error) {
       console.error('Failed to load users:', error);
     }

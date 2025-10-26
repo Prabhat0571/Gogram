@@ -12,6 +12,10 @@ import (
 func main() {
         godotenv.Load()
 
+        if os.Getenv("SESSION_SECRET") == "" {
+                log.Fatal("SESSION_SECRET environment variable is required")
+        }
+
         router := gin.Default()
 
         router.Use(cors.New(cors.Config{
@@ -37,6 +41,7 @@ func main() {
                 users := api.Group("/users")
                 users.Use(AuthMiddleware())
                 {
+                        users.GET("", GetUsers)
                         users.GET("/:id", GetUser)
                         users.PUT("/:id", UpdateUser)
                         users.POST("/:id/avatar", UploadAvatar)
