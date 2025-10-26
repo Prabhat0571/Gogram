@@ -116,11 +116,14 @@ A modern, interactive chat and social media application featuring real-time mess
 
 ## Recent Changes
 - Initial project setup with Golang backend and React frontend
-- Implemented JWT-based authentication system
+- Implemented JWT-based authentication system with mandatory SESSION_SECRET
 - Created WebSocket handler for real-time chat
 - Built REST API for posts and user management
+- Added GET /api/users endpoint for chat user discovery
 - Designed UI with dark mode and animations
 - Configured Vite with proxy for API requests
+- Fixed critical security issue: JWT signing now requires SESSION_SECRET environment variable
+- Fixed chat user discovery to work with all registered users
 
 ## User Preferences
 - Clean, modern design with smooth animations
