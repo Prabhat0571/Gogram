@@ -19,11 +19,12 @@ func main() {
         router := gin.Default()
 
         router.Use(cors.New(cors.Config{
-                AllowOrigins:     []string{"*"},
+                AllowAllOrigins:  true,
                 AllowMethods:     []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
-                AllowHeaders:     []string{"Origin", "Content-Type", "Authorization"},
+                AllowHeaders:     []string{"Origin", "Content-Type", "Authorization", "Accept"},
                 ExposeHeaders:    []string{"Content-Length"},
-                AllowCredentials: true,
+                AllowCredentials: false,
+                MaxAge:           12 * 3600,
         }))
 
         hub := NewHub()
