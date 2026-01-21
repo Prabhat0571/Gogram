@@ -3,6 +3,7 @@ package main
 import (
         "log"
         "os"
+        "time"
 
         "github.com/gin-contrib/cors"
         "github.com/gin-gonic/gin"
@@ -18,14 +19,16 @@ func main() {
 
         router := gin.Default()
 
-        router.Use(cors.New(cors.Config{
-                AllowAllOrigins:  true,
-                AllowMethods:     []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
-                AllowHeaders:     []string{"Origin", "Content-Type", "Authorization", "Accept"},
-                ExposeHeaders:    []string{"Content-Length"},
-                AllowCredentials: false,
-                MaxAge:           12 * 3600,
-        }))
+        // CORS configuration for development
+        config := cors.DefaultConfig()
+        config.AllowAllOrigins = true
+        config.AllowMethods = []string{"GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"}
+        config.AllowHeaders = []string{"Origin", "Content-Length", "Content-Type", "Authorization"}
+        config.AllowCredentials = true
+        config.ExposeHeaders = []string{"Content-Length"}
+        config.MaxAge = 12 * time.Hour
+        
+        router.Use(cors.New(config))
 
         hub := NewHub()
         go hub.Run()

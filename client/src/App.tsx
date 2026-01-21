@@ -3,6 +3,7 @@ import { useAuth } from './hooks/useAuth';
 import { Auth } from './pages/Auth';
 import { Feed } from './pages/Feed';
 import { Chat } from './pages/Chat';
+import { Profile } from './pages/Profile';
 import { Navbar } from './components/Navbar';
 
 function App() {
@@ -33,6 +34,10 @@ function App() {
         <Route
           path="/chat"
           element={user ? <Chat /> : <Navigate to="/" />}
+        />
+        <Route
+          path="/:username"
+          element={user ? <Profile /> : <Navigate to="/" />}
         />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
